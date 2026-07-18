@@ -608,7 +608,7 @@ These explanations help understand why a transaction is classified as fraudulent
 The SHAP summary plot explains how each feature contributes to fraud predictions across the entire dataset. Features are ranked by their overall impact on the model, providing global interpretability of the XGBoost classifier.
 
 <p align="center">
-  <img width="100%" alt="SHAP Summary Plot" src="YOUR_GITHUB_IMAGE_URL">
+  <img width="100%" alt="SHAP Summary Plot" src="https://github.com/user-attachments/assets/bda39ebd-f07a-42fe-83dd-fab98437c1bd">
 </p>
 
 ---
