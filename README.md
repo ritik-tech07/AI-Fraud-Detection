@@ -37,11 +37,6 @@ The system performs:
 
 ---
 
-##  Demo
-
->  Screenshots and demo GIF will be added here.
-
----
 
 ##  Table of Contents
 
