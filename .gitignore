@@ -18,6 +18,7 @@ __pycache__/
 data/*.csv
 data/uploads/*
 !data/uploads/.gitkeep
+data/processed/
 
 # Logs
 logs/*.log
