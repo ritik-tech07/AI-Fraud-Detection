@@ -603,6 +603,16 @@ These explanations help understand why a transaction is classified as fraudulent
 
 ---
 
+##  Global Feature Importance (SHAP Summary)
+
+The SHAP summary plot explains how each feature contributes to fraud predictions across the entire dataset. Features are ranked by their overall impact on the model, providing global interpretability of the XGBoost classifier.
+
+<p align="center">
+  <img width="100%" alt="SHAP Summary Plot" src="YOUR_GITHUB_IMAGE_URL">
+</p>
+
+---
+
 #  Model Evaluation Visualizations
 
 The following evaluation artifacts are generated during model training:
