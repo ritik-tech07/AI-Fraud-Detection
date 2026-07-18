@@ -557,7 +557,7 @@ Since fraud detection is a highly imbalanced classification problem, model selec
 The ROC (Receiver Operating Characteristic) curves compare the true positive rate against the false positive rate for all evaluated models. XGBoost achieved the highest ROC-AUC, demonstrating the strongest overall discriminative capability for fraud detection.
 
 <p align="center">
-  <img width="100%" alt="ROC Curve Comparison" src="YOUR_GITHUB_IMAGE_URL">
+  <img width="100%" alt="ROC Curve Comparison" src="https://github.com/user-attachments/assets/cd62db09-bd2e-4ad4-8f7c-e880db1c3853"> 
 </p>
 
 ---
@@ -567,7 +567,7 @@ The ROC (Receiver Operating Characteristic) curves compare the true positive rat
 The Precision–Recall curves provide a more informative evaluation for highly imbalanced datasets such as fraud detection. XGBoost achieved the highest PR-AUC, indicating the best balance between precision and recall when identifying fraudulent transactions.
 
 <p align="center">
-  <img width="100%" alt="Precision Recall Curve Comparison" src="YOUR_GITHUB_IMAGE_URL">
+  <img width="100%" alt="ROC Curve Comparison" src="https://github.com/user-attachments/assets/b6974861-dbaa-4b4f-900b-869d4f9b63cf"> 
 </p>
 
 ---
