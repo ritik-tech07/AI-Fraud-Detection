@@ -587,8 +587,7 @@ The following evaluation artifacts are generated during model training:
 
 ##  Dashboard Overview
 
-![Dashboard](<img width="1920" height="969" alt="dashboard-home" src="https://github.com/user-attachments/assets/ba69aea4-2f8e-4a74-97be-9f28824c9f91" />
-)
+![Dashboard](<img width="1920" height="969" alt="dashboard-home" src="https://github.com/user-attachments/assets/ecaf2658-a973-49d8-8dac-62b79f050c73" />)
 
 ---
 
