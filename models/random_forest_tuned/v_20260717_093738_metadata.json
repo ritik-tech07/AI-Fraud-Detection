@@ -1,0 +1,15 @@
+{
+    "best_params": {
+        "n_estimators": 300,
+        "min_samples_split": 5,
+        "min_samples_leaf": 2,
+        "max_features": "log2",
+        "max_depth": null
+    },
+    "cv_f1_score": 0.845845932882572,
+    "tuning_time_sec": 1815.8582744598389,
+    "tuning_method": "RandomizedSearchCV",
+    "model_name": "random_forest_tuned",
+    "version": "v_20260717_093738",
+    "saved_at": "20260717_093738"
+}

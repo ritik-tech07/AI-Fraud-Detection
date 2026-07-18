@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FraudLens — AI Fraud Detection Console</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">FL</div>
+      <div class="brand-text">FraudLens<small>FRAUD DETECTION CONSOLE</small></div>
+    </div>
+
+    <div class="nav-group">
+      <a class="nav-link active" data-view="overview"><span class="dot"></span> Overview</a>
+      <a class="nav-link" data-view="predict"><span class="dot"></span> Single Prediction</a>
+      <a class="nav-link" data-view="batch"><span class="dot"></span> Batch Upload</a>
+      <a class="nav-link" data-view="history"><span class="dot"></span> Prediction History</a>
+    </div>
+
+    <div class="system-status" id="systemStatus">
+      <span class="pulse"></span><span id="statusText">Checking model status…</span>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+
+    <div class="page-header">
+      <div>
+        <h1>Fraud Monitoring Overview</h1>
+        <p>Live model telemetry and transaction risk analytics</p>
+      </div>
+      <div class="timestamp-chip" id="modelChip">model: loading…</div>
+    </div>
+
+    <!-- ---------- KPI CARDS ---------- -->
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-label">Transactions Scored</div>
+        <div class="kpi-value" id="kpiTotal">—</div>
+        <div class="kpi-sub">single-transaction predictions</div>
+      </div>
+      <div class="kpi-card accent-danger">
+        <div class="kpi-label">Fraud Flagged</div>
+        <div class="kpi-value" id="kpiFraud">—</div>
+        <div class="kpi-sub" id="kpiFraudRate">—</div>
+      </div>
+      <div class="kpi-card accent-safe">
+        <div class="kpi-label">Avg. Fraud Probability</div>
+        <div class="kpi-value" id="kpiAvgProb">—</div>
+        <div class="kpi-sub">across all scored transactions</div>
+      </div>
+      <div class="kpi-card accent-warn">
+        <div class="kpi-label">Batch Files Processed</div>
+        <div class="kpi-value" id="kpiFiles">—</div>
+        <div class="kpi-sub" id="kpiBatchFraud">—</div>
+      </div>
+    </div>
+
+    <!-- ---------- CHARTS ROW ---------- -->
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-title">Fraud Trend — Last 14 Days</div>
+        <div class="panel-subtitle">Daily transactions scored vs. fraud detected</div>
+        <div class="chart-box"><canvas id="trendChart"></canvas></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Risk Level Distribution</div>
+        <div class="panel-subtitle">Share of Low / Medium / High risk predictions</div>
+        <div class="chart-box"><canvas id="riskChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Most Frequent Fraud Drivers</div>
+      <div class="panel-subtitle">Features most often responsible for a fraud flag (via SHAP)</div>
+      <div class="chart-box" style="height:200px;"><canvas id="featuresChart"></canvas></div>
+    </div>
+
+    <!-- ---------- SINGLE PREDICTION ---------- -->
+    <div class="panel" id="predictPanel">
+      <div class="panel-title">Score a Single Transaction</div>
+      <div class="panel-subtitle">Enter raw transaction fields exactly as they appear in the source dataset</div>
+
+      <div class="grid-2">
+        <div>
+          <form id="predictForm">
+            <div class="row g-2">
+              <div class="col-6">
+                <label class="form-label">Time (seconds)</label>
+                <input type="number" step="any" class="form-control" name="Time" value="406" required>
+              </div>
+              <div class="col-6">
+                <label class="form-label">Amount</label>
+                <input type="number" step="any" class="form-control" name="Amount" value="0.00" required>
+              </div>
+            </div>
+
+            <div class="row g-2 mt-1" id="vFieldsRow"></div>
+
+            <div class="d-flex gap-2 mt-3">
+              <button type="submit" class="btn btn-signal" id="predictBtn">Score Transaction</button>
+              <button type="button" class="btn btn-ghost" id="fillSampleBtn">Fill Sample Fraud Case</button>
+            </div>
+          </form>
+        </div>
+
+        <div>
+          <div class="gauge-wrap">
+            <canvas id="gaugeChart" width="220" height="130"></canvas>
+            <div class="gauge-readout" id="gaugeValue">—</div>
+            <div class="gauge-tag tag-low" id="gaugeTag">AWAITING INPUT</div>
+          </div>
+
+          <div id="explanationBox" style="margin-top:18px;">
+            <div class="empty-state">Explanation will appear here after scoring</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- BATCH UPLOAD ---------- -->
+    <div class="panel" id="batchPanel">
+      <div class="panel-title">Batch CSV Upload</div>
+      <div class="panel-subtitle">Upload a CSV with raw transaction rows (Time, Amount, V1–V28) to score in bulk</div>
+
+      <div class="dropzone" id="dropzone">
+        <div class="icon">⇪</div>
+        <div>Drag &amp; drop a CSV file here, or click to browse</div>
+        <div class="hint">Max file size configured on server (default 50MB)</div>
+        <input type="file" id="fileInput" accept=".csv" hidden>
+      </div>
+
+      <div id="batchResult" style="margin-top:18px;"></div>
+    </div>
+
+    <!-- ---------- HISTORY ---------- -->
+    <div class="panel" id="historyPanel">
+      <div class="panel-title">Recent Prediction History</div>
+      <div class="panel-subtitle">Latest single-transaction predictions logged by the API</div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Amount</th>
+              <th>Fraud Probability</th>
+              <th>Prediction</th>
+              <th>Risk</th>
+              <th>Top Feature</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody">
+            <tr><td colspan="6" class="empty-state">Loading history…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

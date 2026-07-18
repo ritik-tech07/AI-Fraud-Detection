@@ -1,0 +1,17 @@
+{
+    "best_params": {
+        "n_estimators": 453,
+        "max_depth": 9,
+        "learning_rate": 0.07864512622685386,
+        "subsample": 0.795555845864865,
+        "colsample_bytree": 0.585700118221266,
+        "min_child_weight": 2,
+        "gamma": 0.5886615855134099
+    },
+    "cv_pr_auc": 0.8552939550229685,
+    "tuning_time_sec": 388.5601074695587,
+    "tuning_method": "Optuna (TPE Bayesian Optimization)",
+    "model_name": "xgboost_tuned",
+    "version": "v_20260717_094411",
+    "saved_at": "20260717_094411"
+}

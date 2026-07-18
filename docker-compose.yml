@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  fraud-detection-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fraud-detection-app
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - FLASK_DEBUG=False
+      - FLASK_PORT=5000
+      - DATABASE_PATH=database/fraud_detection.db
+      - MODEL_DIR=models/production
+      - UPLOAD_FOLDER=data/uploads
+      - MAX_UPLOAD_SIZE_MB=50
+      - FRAUD_THRESHOLD=0.5
+      - LOG_LEVEL=INFO
+    volumes:
+      # Persist the SQLite DB and logs outside the container so they
+      # survive container restarts/rebuilds
+      - ./database:/app/database
+      - ./logs:/app/logs
+      - ./data/uploads:/app/data/uploads
+    restart: unless-stopped

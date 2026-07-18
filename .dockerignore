@@ -1,0 +1,40 @@
+# Virtual environment
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Git
+.git/
+.gitignore
+
+# Environment secrets (use docker-compose env_file or -e flags instead)
+.env
+
+# Notebooks and raw data (not needed at runtime, keeps image small)
+notebooks/
+data/creditcard.csv
+data/processed/
+.ipynb_checkpoints/
+
+# Logs (will be generated fresh inside the container)
+logs/*.log
+
+# Reports/charts (not needed for the running app)
+reports/
+static/images/shap_*.png
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tests (not needed in the runtime image)
+tests/
+.pytest_cache/
+
+# Docs
+README.md
