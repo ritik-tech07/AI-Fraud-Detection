@@ -170,3 +170,154 @@ The project compares multiple machine learning algorithms before promoting the b
 - Unit Tested with PyTest
 - Clean Modular Project Architecture
 - GitHub Portfolio Ready
+
+---
+
+#  System Architecture
+
+```text
+                        ┌──────────────────────────┐
+                        │        End User          │
+                        └────────────┬─────────────┘
+                                     │
+                                     ▼
+                     ┌────────────────────────────────┐
+                     │     Flask Web Application       │
+                     │  (HTML • CSS • JavaScript UI)  │
+                     └────────────┬───────────────────┘
+                                  │
+                ┌─────────────────┼─────────────────┐
+                │                 │                 │
+                ▼                 ▼                 ▼
+      Prediction API      Analytics API      Batch Upload API
+                │                 │                 │
+                └─────────────────┼─────────────────┘
+                                  ▼
+                     ┌──────────────────────────────┐
+                     │      Prediction Engine       │
+                     │  Feature Engineering         │
+                     │  Data Validation             │
+                     └────────────┬─────────────────┘
+                                  │
+                                  ▼
+                  ┌─────────────────────────────────┐
+                  │    Production ML Model          │
+                  │ (Tuned XGBoost / Best Model)    │
+                  └────────────┬────────────────────┘
+                               │
+                  ┌────────────┴────────────┐
+                  ▼                         ▼
+         SHAP Explainability         SQLite Database
+                  │                         │
+                  └────────────┬────────────┘
+                               ▼
+                     Dashboard & Reports
+```
+
+---
+
+#  Project Structure
+
+```text
+AI-Fraud-Detection/
+│
+├── config/                 # Configuration files
+├── data/                   # Dataset and processed data
+├── database/               # SQLite database and utilities
+├── models/                 # Trained ML models
+├── notebooks/              # Exploratory Data Analysis
+├── reports/                # Evaluation reports
+├── src/
+│   ├── preprocessing/      # Data preprocessing
+│   ├── prediction/         # Prediction & SHAP
+│   ├── training/           # Model training
+│   └── utils/              # Helper utilities
+│
+├── static/
+│   ├── css/
+│   ├── images/
+│   └── js/
+│
+├── templates/              # HTML templates
+├── tests/                  # Unit tests
+│
+├── app.py                  # Flask application
+├── Dockerfile
+├── docker-compose.yml
+├── requirements.txt
+└── README.md
+```
+
+---
+
+#  Machine Learning Workflow
+
+```text
+Raw Dataset
+      │
+      ▼
+Data Cleaning
+      │
+      ▼
+Feature Engineering
+      │
+      ▼
+Train-Test Split
+      │
+      ▼
+Imbalance Handling (SMOTE / Class Weight)
+      │
+      ▼
+Train Multiple ML Models
+      │
+      ▼
+Hyperparameter Tuning
+      │
+      ▼
+Model Evaluation
+      │
+      ▼
+Best Model Selection
+      │
+      ▼
+Model Promotion
+      │
+      ▼
+Production Prediction API
+      │
+      ▼
+Dashboard + SHAP Explainability
+```
+
+---
+
+#  Application Workflow
+
+```text
+User
+ │
+ ▼
+Upload CSV / Enter Transaction
+ │
+ ▼
+Flask API
+ │
+ ▼
+Input Validation
+ │
+ ▼
+Feature Engineering
+ │
+ ▼
+Load Production Model
+ │
+ ▼
+Fraud Prediction
+ │
+ ├──────────────► Store Prediction in Database
+ │
+ ├──────────────► Generate SHAP Explanation
+ │
+ ▼
+Display Prediction on Dashboard
+```
