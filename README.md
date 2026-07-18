@@ -628,3 +628,86 @@ Visual explanation showing which features contributed most to a fraud prediction
 The application is fully containerized using Docker and Docker Compose.
 
 ![Docker](assets/docker-terminal.png)
+
+---
+
+#  Project Results
+
+## Key Achievements
+
+- ✅ Built an end-to-end fraud detection system using Machine Learning
+- ✅ Compared multiple supervised and unsupervised ML algorithms
+- ✅ Implemented SHAP Explainable AI for model interpretability
+- ✅ Developed an interactive Flask-based analytics dashboard
+- ✅ Added batch CSV prediction support
+- ✅ Containerized the application using Docker and Docker Compose
+- ✅ Implemented REST APIs for prediction and analytics
+- ✅ Added automated testing using PyTest
+- ✅ Published the complete source code on GitHub
+
+---
+
+#  Future Enhancements
+
+Planned improvements include:
+
+- Cloud deployment (AWS / Azure / GCP)
+- User authentication and role-based access
+- Real-time fraud monitoring using streaming data
+- Model retraining pipeline with CI/CD
+- MLflow integration for experiment tracking
+- PostgreSQL/MySQL support
+- Kubernetes deployment
+- Email/SMS fraud alerts
+- Interactive business intelligence dashboards
+
+---
+
+#  Contributing
+
+Contributions, issues, and feature requests are welcome.
+
+If you'd like to improve this project:
+
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Submit a Pull Request
+
+---
+
+#  License
+
+This project is licensed under the **MIT License**.
+
+---
+
+#  Author
+
+**Ritik**
+
+B.Tech Computer Science (AI & ML)
+Lovely Professional University
+
+### Connect with me
+
+- GitHub: https://github.com/ritik-tech07
+- LinkedIn: https://www.linkedin.com/in/voxel144hz
+
+---
+
+#  Support
+
+If you found this project helpful:
+
+- ⭐ Star this repository
+- 🍴 Fork the project
+- 📢 Share it with others
+
+---
+
+<p align="center">
+
+Made with ❤️ using Python, Flask, Docker, and Machine Learning.
+
+</p>
