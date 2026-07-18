@@ -533,18 +533,42 @@ Since fraud detection involves highly imbalanced data, greater emphasis is place
 
 #  Model Performance
 
-Multiple machine learning algorithms were evaluated on the credit card fraud dataset. The models were compared using Accuracy, Precision, Recall, F1-Score, ROC-AUC, and PR-AUC. XGBoost achieved the best overall balance and was selected as the production model.
+Multiple machine learning algorithms were evaluated on the Credit Card Fraud Detection dataset using six evaluation metrics: Accuracy, Precision, Recall, F1-Score, ROC-AUC, and PR-AUC.
+
+Since fraud detection is a highly imbalanced classification problem, model selection was based on the overall balance of these metrics rather than accuracy alone. After comparing all candidate models, **XGBoost** delivered the best overall performance and was selected as the production model.
 
 | Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC | PR-AUC |
 |--------|---------:|----------:|--------:|----------:|---------:|---------:|
-|  XGBoost | **99.95%** | **93.51%** | **75.79%** | **83.72%** | **97.58%** | **83.14%** |
+|  **XGBoost** | **99.95%** | **93.51%** | **75.79%** | **83.72%** | **97.58%** | **83.14%** |
 | Random Forest | 99.94% | 88.46% | 72.63% | 79.77% | 96.53% | 78.68% |
 | Isolation Forest | 99.73% | 19.39% | 20.00% | 19.69% | 93.27% | 11.00% |
 | Logistic Regression | 97.47% | 5.51% | 87.37% | 10.36% | 96.92% | 66.94% |
 | Logistic Regression + SMOTE | 97.28% | 5.14% | 87.37% | 9.71% | 96.63% | 68.75% |
 | LightGBM | 88.67% | 1.19% | 81.05% | 2.34% | 84.87% | 1.00% |
 
-** Selected Production Model:** XGBoost
+###  Selected Production Model
+
+**XGBoost** was selected as the final production model because it achieved the best overall balance between **Precision**, **Recall**, **F1-Score**, **ROC-AUC**, and **PR-AUC**, while maintaining an excellent **99.95% accuracy**. This makes it highly effective at identifying fraudulent transactions while minimizing false positives and false negatives.
+
+---
+
+##  ROC Curve Comparison
+
+The ROC (Receiver Operating Characteristic) curves compare the true positive rate against the false positive rate for all evaluated models. XGBoost achieved the highest ROC-AUC, demonstrating the strongest overall discriminative capability for fraud detection.
+
+<p align="center">
+  <img width="100%" alt="ROC Curve Comparison" src="YOUR_GITHUB_IMAGE_URL">
+</p>
+
+---
+
+##  Precision–Recall Curve Comparison
+
+The Precision–Recall curves provide a more informative evaluation for highly imbalanced datasets such as fraud detection. XGBoost achieved the highest PR-AUC, indicating the best balance between precision and recall when identifying fraudulent transactions.
+
+<p align="center">
+  <img width="100%" alt="Precision Recall Curve Comparison" src="YOUR_GITHUB_IMAGE_URL">
+</p>
 
 ---
 
