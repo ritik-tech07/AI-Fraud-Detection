@@ -60,3 +60,113 @@ The system performs:
 - Testing
 - Future Improvements
 - Author
+
+---
+
+# ✨ Features
+
+##  Machine Learning
+
+- Multiple Machine Learning models for fraud detection
+- Hyperparameter tuning for performance optimization
+- Automated model comparison and evaluation
+- Production-ready model promotion pipeline
+- Feature engineering and preprocessing pipeline
+- Handles highly imbalanced datasets using SMOTE and class weighting
+
+---
+
+##  Explainable AI
+
+- SHAP-based feature importance analysis
+- Global feature importance visualization
+- Individual prediction explanations
+- Waterfall plots for fraud predictions
+
+---
+
+##  Web Application
+
+- Interactive Flask web application
+- Single transaction fraud prediction
+- Batch CSV prediction support
+- RESTful API endpoints
+- Real-time prediction responses
+
+---
+
+##  Analytics Dashboard
+
+- Fraud probability visualization
+- Risk distribution charts
+- Historical prediction trends
+- Feature importance dashboard
+- Interactive charts powered by Chart.js
+
+---
+
+##  Database
+
+- SQLite integration
+- Prediction history storage
+- Analytics generation
+- Dashboard reporting
+
+---
+
+##  Deployment
+
+- Docker support
+- Docker Compose configuration
+- Environment variable support
+- Production-ready project structure
+
+---
+
+#  Technology Stack
+
+| Category | Technologies |
+|-----------|--------------|
+| Programming Language | Python 3.11 |
+| Machine Learning | Scikit-learn, XGBoost, LightGBM, Imbalanced-learn |
+| Explainable AI | SHAP |
+| Backend | Flask |
+| Frontend | HTML, CSS, JavaScript |
+| Charts | Chart.js |
+| Database | SQLite |
+| Data Processing | Pandas, NumPy |
+| Visualization | Matplotlib, Seaborn |
+| Containerization | Docker, Docker Compose |
+| Testing | PyTest |
+| Version Control | Git & GitHub |
+
+---
+
+#  Machine Learning Models
+
+The project compares multiple machine learning algorithms before promoting the best-performing model for production.
+
+| Model | Purpose |
+|--------|----------|
+| Logistic Regression | Baseline classification model |
+| Logistic Regression + SMOTE | Improved minority class detection |
+| Random Forest | Ensemble learning |
+| Tuned Random Forest | Hyperparameter optimized |
+| XGBoost | Gradient boosting classifier |
+| Tuned XGBoost | Production model candidate |
+| LightGBM | Fast gradient boosting |
+| Isolation Forest | Unsupervised anomaly detection |
+
+---
+
+#  Project Highlights
+
+- End-to-End Machine Learning Pipeline
+- Production-ready Flask REST API
+- Interactive Fraud Detection Dashboard
+- Explainable AI using SHAP
+- Automated Model Evaluation
+- Dockerized Application
+- Unit Tested with PyTest
+- Clean Modular Project Architecture
+- GitHub Portfolio Ready
