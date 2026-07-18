@@ -536,6 +536,23 @@ Since fraud detection involves highly imbalanced data, greater emphasis is place
 
 ---
 
+#  Model Performance
+
+Multiple machine learning algorithms were evaluated on the credit card fraud dataset. The models were compared using Accuracy, Precision, Recall, F1-Score, ROC-AUC, and PR-AUC. XGBoost achieved the best overall balance and was selected as the production model.
+
+| Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC | PR-AUC |
+|--------|---------:|----------:|--------:|----------:|---------:|---------:|
+| 🏆 XGBoost | **99.95%** | **93.51%** | **75.79%** | **83.72%** | **97.58%** | **83.14%** |
+| Random Forest | 99.94% | 88.46% | 72.63% | 79.77% | 96.53% | 78.68% |
+| Isolation Forest | 99.73% | 19.39% | 20.00% | 19.69% | 93.27% | 11.00% |
+| Logistic Regression | 97.47% | 5.51% | 87.37% | 10.36% | 96.92% | 66.94% |
+| Logistic Regression + SMOTE | 97.28% | 5.14% | 87.37% | 9.71% | 96.63% | 68.75% |
+| LightGBM | 88.67% | 1.19% | 81.05% | 2.34% | 84.87% | 1.00% |
+
+**🏆 Selected Production Model:** XGBoost
+
+---
+
 #  Production Model
 
 After comparing all candidate models, the best-performing model is promoted to production.
