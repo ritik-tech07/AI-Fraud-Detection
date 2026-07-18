@@ -323,7 +323,7 @@ Display Prediction on Dashboard
 ```
 ---
 
-# ⚙️ Prerequisites
+#  Prerequisites
 
 Before running this project, ensure you have the following installed:
 
@@ -334,7 +334,7 @@ Before running this project, ensure you have the following installed:
 
 ---
 
-# 🚀 Installation
+#  Installation
 
 ## 1️ Clone the Repository
 
@@ -450,3 +450,133 @@ SCALER_PATH=models/production/scaler.pkl
 ```
 
 > **Note:** Never commit your actual `.env` file to GitHub. Use `.env.example` as a template.
+
+---
+
+#  Dataset
+
+This project uses the **Credit Card Fraud Detection Dataset**, a highly imbalanced real-world dataset containing anonymized financial transaction records.
+
+### Dataset Characteristics
+
+| Attribute | Value |
+|-----------|------:|
+| Total Transactions | 284,807 |
+| Fraudulent Transactions | 492 |
+| Legitimate Transactions | 284,315 |
+| Fraud Rate | 0.172% |
+| Features | 30 |
+| Target Variable | Class |
+
+> **Note:** Due to licensing and repository size considerations, the raw dataset is not included in this repository.
+
+---
+
+#  Data Preprocessing Pipeline
+
+The following preprocessing steps are applied before model training:
+
+- Missing value validation
+- Duplicate record removal
+- Feature scaling using StandardScaler
+- Train/Test split
+- Class imbalance handling
+- Feature engineering
+- Production feature consistency validation
+
+---
+
+#  Handling Class Imbalance
+
+Fraud detection datasets are extremely imbalanced.
+
+This project evaluates multiple strategies:
+
+- SMOTE (Synthetic Minority Oversampling Technique)
+- Class Weight balancing
+- Baseline training without resampling
+- Isolation Forest for anomaly detection
+
+The performance of each strategy is compared before selecting the final production model.
+
+---
+
+#  Model Training Pipeline
+
+The following models were trained and evaluated:
+
+| Model | Type |
+|--------|------|
+| Logistic Regression | Linear Classification |
+| Logistic Regression + SMOTE | Oversampling |
+| Random Forest | Ensemble Learning |
+| Tuned Random Forest | Optimized Ensemble |
+| XGBoost | Gradient Boosting |
+| Tuned XGBoost | Hyperparameter Optimized |
+| LightGBM | Gradient Boosting |
+| Isolation Forest | Unsupervised Anomaly Detection |
+
+Every model is evaluated using a common evaluation pipeline to ensure fair comparison.
+
+---
+
+#  Model Evaluation Metrics
+
+Models are evaluated using:
+
+- Accuracy
+- Precision
+- Recall
+- F1 Score
+- ROC-AUC Score
+- Precision-Recall Curve
+- Confusion Matrix
+
+Since fraud detection involves highly imbalanced data, greater emphasis is placed on **Recall**, **Precision**, and **ROC-AUC** rather than overall accuracy.
+
+---
+
+#  Production Model
+
+After comparing all candidate models, the best-performing model is promoted to production.
+
+The production bundle contains:
+
+- Trained Model
+- Feature Scaler
+- Feature Metadata
+- Manifest File
+
+This bundle is loaded automatically by the Flask application during inference.
+
+---
+
+#  Explainable AI (SHAP)
+
+To improve model transparency, SHAP (SHapley Additive exPlanations) is integrated into the prediction pipeline.
+
+The application provides:
+
+- Global Feature Importance
+- Local Prediction Explanation
+- SHAP Summary Plot
+- SHAP Beeswarm Plot
+- SHAP Waterfall Plot
+
+These explanations help understand why a transaction is classified as fraudulent.
+
+---
+
+#  Model Evaluation Visualizations
+
+The following evaluation artifacts are generated during model training:
+
+- ROC Curve Comparison
+- Precision-Recall Curve
+- Confusion Matrices
+- SHAP Summary Plot
+- SHAP Feature Importance
+- Correlation Heatmap
+- Feature Distribution Charts
+
+> These visualizations are available in the `static/images/` directory.
