@@ -583,7 +583,7 @@ The following evaluation artifacts are generated during model training:
 
 ---
 
-# 📸 Application Preview
+#  Application Preview
 
 ##  Dashboard Overview
 
