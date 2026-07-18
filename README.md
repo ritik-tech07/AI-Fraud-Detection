@@ -587,8 +587,9 @@ The following evaluation artifacts are generated during model training:
 
 ##  Dashboard Overview
 
-![Dashboard](<img width="1920" height="969" alt="dashboard-home" src="https://github.com/user-attachments/assets/ecaf2658-a973-49d8-8dac-62b79f050c73" />)
-
+<p align="center">
+  <img width="100%" alt="Dashboard" src="https://github.com/user-attachments/assets/ecaf2658-a973-49d8-8dac-62b79f050c73">
+</p>
 ---
 
 ##  Single Transaction Prediction
