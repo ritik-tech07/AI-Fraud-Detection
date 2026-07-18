@@ -596,8 +596,9 @@ The following evaluation artifacts are generated during model training:
 
 Predict fraud probability for an individual transaction with real-time SHAP explainability.
 
-![Single Prediction](<img width="1920" height="977" alt="single-prediction" src="https://github.com/user-attachments/assets/d50ddb8b-f51c-42c5-bf02-35d29b46e0b8" />
-)
+<p align="center">
+  <img width="100%" alt="Single Transaction Prediction" src="https://github.com/user-attachments/assets/d50ddb8b-f51c-42c5-bf02-35d29b46e0b8">
+</p>
 
 ---
 
@@ -605,8 +606,9 @@ Predict fraud probability for an individual transaction with real-time SHAP expl
 
 Upload a CSV file to perform fraud detection on multiple transactions simultaneously.
 
-![Batch Upload](<img width="1920" height="971" alt="batch-upload" src="https://github.com/user-attachments/assets/febbd8d3-abd4-4954-8f93-4266bd1eb03a" />
-)
+<p align="center">
+  <img width="100%" alt="Batch CSV Upload" src="https://github.com/user-attachments/assets/febbd8d3-abd4-4954-8f93-4266bd1eb03a">
+</p>
 
 ---
 
@@ -614,8 +616,9 @@ Upload a CSV file to perform fraud detection on multiple transactions simultaneo
 
 Performance comparison across all trained machine learning models.
 
-![Model Comparison](<img width="1800" height="900" alt="model-comparison" src="https://github.com/user-attachments/assets/d166f0b4-68ac-4170-a8ec-fec5f0fdfa2e" />
-)
+<p align="center">
+  <img width="100%" alt="Model Comparison" src="https://github.com/user-attachments/assets/d166f0b4-68ac-4170-a8ec-fec5f0fdfa2e">
+</p>
 
 ---
 
@@ -623,8 +626,9 @@ Performance comparison across all trained machine learning models.
 
 Visual explanation showing which features contributed most to a fraud prediction.
 
-![SHAP Waterfall](<img width="1192" height="950" alt="shap-waterfall" src="https://github.com/user-attachments/assets/fb6e7cc4-61ab-4c31-8743-cfb451ca3c71" />
-)
+<p align="center">
+  <img width="100%" alt="SHAP Waterfall Explanation" src="https://github.com/user-attachments/assets/fb6e7cc4-61ab-4c31-8743-cfb451ca3c71">
+</p>
 
 ---
 
@@ -632,8 +636,9 @@ Visual explanation showing which features contributed most to a fraud prediction
 
 The application is fully containerized using Docker and Docker Compose.
 
-![Docker](<img width="1380" height="788" alt="docker-terminal" src="https://github.com/user-attachments/assets/07557995-5e04-4d32-8595-ce917f232dd8" />
-)
+<p align="center">
+  <img width="100%" alt="Docker Deployment" src="https://github.com/user-attachments/assets/07557995-5e04-4d32-8595-ce917f232dd8">
+</p>
 
 ---
 
