@@ -580,3 +580,51 @@ The following evaluation artifacts are generated during model training:
 - Feature Distribution Charts
 
 > These visualizations are available in the `static/images/` directory.
+
+---
+
+# 📸 Application Preview
+
+##  Dashboard Overview
+
+![Dashboard](assets/dashboard-home.png)
+
+---
+
+##  Single Transaction Prediction
+
+Predict fraud probability for an individual transaction with real-time SHAP explainability.
+
+![Single Prediction](assets/single-prediction.png)
+
+---
+
+##  Batch CSV Upload
+
+Upload a CSV file to perform fraud detection on multiple transactions simultaneously.
+
+![Batch Upload](assets/batch-upload.png)
+
+---
+
+##  Model Performance Comparison
+
+Performance comparison across all trained machine learning models.
+
+![Model Comparison](assets/model-comparison.png)
+
+---
+
+##  SHAP Explainability
+
+Visual explanation showing which features contributed most to a fraud prediction.
+
+![SHAP Waterfall](assets/shap-waterfall.png)
+
+---
+
+##  Docker Deployment
+
+The application is fully containerized using Docker and Docker Compose.
+
+![Docker](assets/docker-terminal.png)
