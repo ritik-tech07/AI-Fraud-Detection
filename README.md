@@ -20,6 +20,18 @@
 
 ---
 
+
+#  Live Demo
+
+ **Try the deployed application here:**
+
+**https://ai-fraud-detection-gzgx.onrender.com**
+
+> **Note:** This project is hosted on the Render Free Plan. If the application has been inactive, the first request may take **30–60 seconds** while the service wakes up.
+
+---
+
+
 ## Project Overview
 
 Financial fraud causes billions of dollars in losses every year. This project demonstrates how Machine Learning can be used to detect fraudulent transactions in real time through an interactive web application.
@@ -708,7 +720,7 @@ The application is fully containerized using Docker and Docker Compose.
 
 Planned improvements include:
 
-- Cloud deployment (AWS / Azure / GCP)
+- Multi-cloud deployment (AWS / Azure / GCP)
 - User authentication and role-based access
 - Real-time fraud monitoring using streaming data
 - Model retraining pipeline with CI/CD
