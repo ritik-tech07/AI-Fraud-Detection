@@ -70,7 +70,7 @@ The system performs:
 
 ---
 
-# ✨ Features
+#  Features
 
 ##  Machine Learning
 
